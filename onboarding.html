@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ==========================================================================
+    ACCOUNTING HARBOR — ONBOARDING QUESTIONNAIRE (standalone page)
+    ==========================================================================
+    This page is intentionally separate from index.html so its URL can be
+    shared directly with new clients, e.g.
+        https://yourdomain.com/onboarding.html
+
+    CONFIGURATION
+    - CONTACT_EMAIL lives in the script near the bottom of this file.
+      "Submit Questionnaire" validates the required fields and opens the
+      visitor's email app with every answer pre-filled — the visitor only has
+      to press send.
+    ==========================================================================
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#011632" />
+  <title>Business Onboarding Questionnaire | Accounting Harbor</title>
+  <meta name="description" content="Complete the Accounting Harbor onboarding questionnaire: business information, primary contact, bookkeeping software, banking details and transaction volume." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Accounting Harbor" />
+  <meta property="og:title" content="Business Onboarding Questionnaire | Accounting Harbor" />
+  <meta property="og:description" content="A short set of questions about your business, books, and banking so we can scope your bookkeeping accurately." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Business Onboarding Questionnaire | Accounting Harbor" />
+  <meta name="twitter:description" content="A short set of questions about your business, books, and banking so we can scope your bookkeeping accurately." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23011632'/%3E%3Cpath d='M16 41l9-12 7 6 14-18' fill='none' stroke='%23F7D94A' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 51c3.3 0 3.3 2.6 6.7 2.6S23 51 26.3 51s3.4 2.6 6.7 2.6S36.4 51 39.7 51s3.4 2.6 6.7 2.6' fill='none' stroke='%23E7E3D5' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --midnight: #011632;
+      --royal-navy: #012049;
+      --royal-soft: #012A52;
+      --royal-deep: #011A3A;
+      --gold: #F7D94A;
+      --gold-bright: #FBE67A;
+      --gold-deep: #E0B830;
+      --ivory: #E7E3D5;
+      --ivory-muted: #A9A493;
+      --white: #FFFFFF;
+
+      --bg: var(--midnight);
+      --card: var(--royal-navy);
+      --inset: var(--royal-soft);
+      --heading: var(--white);
+      --body: var(--white);
+      --muted: var(--ivory-muted);
+      --gold-accent: var(--gold);
+      --gold-chip: var(--gold);
+      --border: rgba(247, 217, 74, 0.24);
+      --error-line: var(--gold-deep);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-lg: 0 32px 70px rgba(30, 27, 34, 0.65);
+      --shadow-sm: 0 1px 2px rgba(30, 27, 34, 0.5), 0 6px 16px rgba(30, 27, 34, 0.42);
+      --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--body);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font-family: inherit; }
+    :focus-visible {
+      outline: 3px solid rgba(247, 217, 74, 0.55);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    ::selection { background: var(--inset); color: var(--heading); }
+
+    .skip-link {
+      position: fixed; top: -60px; left: 16px; z-index: 300;
+      background: var(--gold); color: #1E1B22; padding: 10px 18px;
+      border-radius: 0 0 10px 10px; font-weight: 700; font-size: 0.85rem;
+      text-decoration: none; transition: top 0.25s var(--ease);
+    }
+    .skip-link:focus { top: 0; }
+
+    .container { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(1, 22, 50, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 12px 0;
+    }
+    .brand { display: inline-flex; align-items: center; text-decoration: none; }
+    .brand img { height: 56px; width: auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      font-weight: 700; font-size: 0.95rem; line-height: 1;
+      padding: 15px 26px; border-radius: 13px; border: 1px solid transparent;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease),
+                  background 0.24s var(--ease), border-color 0.24s var(--ease), color 0.24s var(--ease);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #FBE67A 0%, #F7D94A 100%);
+      color: #1E1B22; box-shadow: 0 10px 24px rgba(30, 27, 34, 0.45);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 34px rgba(255, 255, 255, 0.35), 0 10px 24px rgba(30, 27, 34, 0.5); }
+    .btn-secondary {
+      background: var(--card); color: var(--heading);
+      border-color: var(--border); box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: #F7D94A; }
+    .btn-back { padding: 12px 20px; font-size: 0.88rem; }
+
+    /* Page heading */
+    .page { padding: clamp(40px, 6vw, 76px) 0 clamp(56px, 8vw, 96px); }
+    .page-head { max-width: 720px; margin: 0 auto clamp(28px, 4vw, 44px); text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--heading);
+      background: var(--inset); border-radius: 999px;
+      padding: 7px 14px; margin-bottom: 18px;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .page-head h1 {
+      font-size: clamp(1.85rem, 4vw, 2.7rem); font-weight: 800;
+      line-height: 1.15; letter-spacing: -0.02em; color: var(--heading);
+      margin-bottom: 14px;
+    }
+    .page-head p { color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.08rem); }
+
+    /* Form card */
+    .form-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; box-shadow: var(--shadow-lg);
+      padding: clamp(24px, 3.4vw, 38px);
+    }
+    .q-card { max-width: 940px; margin-inline: auto; }
+
+    .q-group + .q-group { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .q-group-head { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 20px; }
+    .q-num {
+      width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--gold-chip); color: #1E1B22;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.03em;
+    }
+    .q-group-head h3 { font-size: 1.05rem; font-weight: 800; color: var(--heading); line-height: 1.25; }
+    .q-group-head p { font-size: 0.87rem; color: var(--muted); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+    .q-grid.q-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .q-span { grid-column: 1 / -1; }
+
+    .q-field { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+    .q-field[hidden] { display: none; }
+    .q-field > label, .q-field > legend {
+      display: block; padding: 0; margin-bottom: 7px;
+      font-size: 0.85rem; font-weight: 700; color: var(--heading);
+    }
+    .q-field > label .opt, .q-field > legend .opt { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+
+    .q-input {
+      width: 100%; font-family: inherit; font-size: 0.95rem; color: var(--body);
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 13px 15px;
+      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+    }
+    textarea.q-input { min-height: 130px; resize: vertical; }
+    .q-input::placeholder { color: #7A7565; }
+    .q-input:focus {
+      outline: none; background: var(--card);
+      border-color: var(--gold-accent); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.65);
+    }
+    select.q-input { color-scheme: dark; }
+    .q-field.invalid .q-input { border-color: var(--error-line); }
+    .q-hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice { position: relative; display: inline-flex; }
+    .choice input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+    .choice span {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 10px 15px; border-radius: 999px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      color: var(--muted); font-size: 0.87rem; font-weight: 600;
+      cursor: pointer; user-select: none;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .choice span::before {
+      content: ''; width: 9px; height: 9px; border-radius: 50%;
+      border: 1.5px solid currentColor; opacity: 0.6;
+      transition: opacity 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .choice:hover span { color: var(--heading); background: var(--inset); }
+    .choice input:checked + span { background: var(--gold-chip); border-color: var(--gold-accent); color: #1E1B22; }
+    .choice input:checked + span::before { background: #1E1B22; border-color: #1E1B22; opacity: 1; }
+    .choice input:focus-visible + span { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.65); }
+
+    .q-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+      margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);
+    }
+    .q-actions p { flex: 1 1 320px; font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    .field-error {
+      display: flex; align-items: center; gap: 7px;
+      margin-top: 7px; font-size: 0.8rem; font-weight: 700; color: var(--heading);
+    }
+    .field-error::before {
+      content: '!'; display: grid; place-items: center;
+      width: 15px; height: 15px; flex: none; border-radius: 50%;
+      background: var(--gold); color: #1E1B22; font-size: 0.66rem; font-weight: 800;
+    }
+
+    .form-status {
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 20px;
+      font-size: 0.9rem; font-weight: 600;
+      display: flex; gap: 10px; align-items: flex-start;
+      background: var(--inset); color: var(--heading);
+      border: 1px solid var(--border);
+    }
+    .form-status[hidden] { display: none; }
+    .form-status.success { background: var(--gold-chip); color: #1E1B22; border-color: transparent; }
+
+    .page-foot {
+      margin-top: 34px; text-align: center;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .page-foot a { color: var(--heading); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--gold-accent); }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .site-footer .container { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .site-footer a { color: var(--heading); font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .q-grid, .q-grid.q-three { grid-template-columns: 1fr; }
+      .brand img { height: 46px; }
+      .btn-back { padding: 11px 16px; font-size: 0.82rem; }
+      .q-group + .q-group { margin-top: 26px; padding-top: 24px; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(1080px, 100% - 32px); }
+      .topbar-inner { padding: 10px 0; }
+      .q-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#questionnaire">Skip to questionnaire</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Accounting Harbor home">
+        <img src="logo.png" alt="Accounting Harbor" width="517" height="347" />
+      </a>
+      <a class="btn btn-secondary btn-back" href="index.html">Back to Home</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <header class="page-head">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Onboarding</span>
+        <h1>Business Onboarding Questionnaire</h1>
+        <p>
+          A short set of questions about your business, books, and banking so we can scope your
+          bookkeeping accurately. It takes about five minutes.
+        </p>
+      </header>
+
+      <form id="questionnaire" class="form-card q-card" novalidate aria-label="Business onboarding questionnaire">
+        <div class="form-status" id="q-status" role="status" hidden></div>
+
+        <!-- 01 Business Information -->
+        <div class="q-group">
+          <div class="q-group-head">
+            <span class="q-num">01</span>
+            <div>
+              <h3>Business Information</h3>
+              <p>Tell us about your business and how it is structured.</p>
+            </div>
+          </div>
+          <div class="q-grid">
+            <div class="q-field">
+              <label for="q-legal">What is your legal business name? *</label>
+              <input class="q-input" id="q-legal" name="legalName" type="text" autocomplete="organization"
+                placeholder="Accounting Harbor LLC" />
+            </div>
+            <div class="q-field">
+              <label for="q-dba">What is your DBA name? <span class="opt">(optional)</span></label>
+              <input class="q-input" id="q-dba" name="dba" type="text"
+                placeholder="Trading name, if different" />
+            </div>
+            <div class="q-field">
+              <label for="q-website">What is your business website? <span class="opt">(optional)</span></label>
+              <input class="q-input" id="q-website" name="website" type="url" autocomplete="url"
+                placeholder="https://yourbusiness.com" />
+            </div>
+            <div class="q-field">
+              <label for="q-industry">What industry does your business operate in?</label>
+              <input class="q-input" id="q-industry" name="industry" type="text"
+                placeholder="e.g. Retail, consulting, healthcare" />
+            </div>
+          </div>
+
+          <fieldset class="q-field">
+            <legend>What type of business entity are you operating?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="entity" value="Sole Proprietorship" /><span>Sole Proprietorship</span></label>
+              <label class="choice"><input type="radio" name="entity" value="LLC" /><span>LLC</span></label>
+              <label class="choice"><input type="radio" name="entity" value="S Corporation" /><span>S Corporation</span></label>
+              <label class="choice"><input type="radio" name="entity" value="C Corporation" /><span>C Corporation</span></label>
+              <label class="choice"><input type="radio" name="entity" value="Partnership" /><span>Partnership</span></label>
+              <label class="choice"><input type="radio" name="entity" value="Nonprofit" /><span>Nonprofit</span></label>
+            </div>
+          </fieldset>
+
+          <div class="q-grid q-three" style="margin-top: 4px;">
+            <div class="q-field q-span">
+              <label for="q-street">What is your business address?</label>
+              <input class="q-input" id="q-street" name="street" type="text" autocomplete="street-address"
+                placeholder="Street address" />
+            </div>
+            <div class="q-field">
+              <label for="q-city">City</label>
+              <input class="q-input" id="q-city" name="city" type="text" autocomplete="address-level2" placeholder="City" />
+            </div>
+            <div class="q-field">
+              <label for="q-state">State</label>
+              <input class="q-input" id="q-state" name="state" type="text" autocomplete="address-level1" placeholder="State" />
+            </div>
+            <div class="q-field">
+              <label for="q-zip">ZIP code</label>
+              <input class="q-input" id="q-zip" name="zip" type="text" autocomplete="postal-code" placeholder="ZIP" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 Primary Point of Contact -->
+        <div class="q-group">
+          <div class="q-group-head">
+            <span class="q-num">02</span>
+            <div>
+              <h3>Primary Point of Contact</h3>
+              <p>Who should we speak with about the bookkeeping?</p>
+            </div>
+          </div>
+          <div class="q-grid">
+            <div class="q-field">
+              <label for="q-contact">Who will be our primary point of contact? *</label>
+              <input class="q-input" id="q-contact" name="contactName" type="text" autocomplete="name"
+                placeholder="Full name" />
+            </div>
+            <div class="q-field">
+              <label for="q-role">Role or title <span class="opt">(optional)</span></label>
+              <input class="q-input" id="q-role" name="contactRole" type="text" autocomplete="organization-title"
+                placeholder="e.g. Owner, Office Manager" />
+            </div>
+            <div class="q-field">
+              <label for="q-email">Email address *</label>
+              <input class="q-input" id="q-email" name="contactEmail" type="email" autocomplete="email"
+                placeholder="name@company.com" />
+            </div>
+            <div class="q-field">
+              <label for="q-phone">Phone number <span class="opt">(optional)</span></label>
+              <input class="q-input" id="q-phone" name="contactPhone" type="tel" autocomplete="tel"
+                placeholder="(555) 000-0000" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 Bookkeeping & Software -->
+        <div class="q-group">
+          <div class="q-group-head">
+            <span class="q-num">03</span>
+            <div>
+              <h3>Bookkeeping &amp; Software</h3>
+              <p>Where your books currently stand and the tools you use.</p>
+            </div>
+          </div>
+
+          <fieldset class="q-field">
+            <legend>Are you currently maintaining your books?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="booksCurrent" value="Yes" /><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="booksCurrent" value="Partly" /><span>Partly</span></label>
+              <label class="choice"><input type="radio" name="booksCurrent" value="No" /><span>No</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q-field">
+            <legend>Which accounting software do you currently use?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="software" value="QuickBooks Online" /><span>QuickBooks Online</span></label>
+              <label class="choice"><input type="radio" name="software" value="QuickBooks Desktop" /><span>QuickBooks Desktop</span></label>
+              <label class="choice"><input type="radio" name="software" value="Xero" /><span>Xero</span></label>
+              <label class="choice"><input type="radio" name="software" value="Wave" /><span>Wave</span></label>
+              <label class="choice"><input type="radio" name="software" value="Other" /><span>Other</span></label>
+            </div>
+          </fieldset>
+
+          <div class="q-field q-span" id="software-other-wrap" hidden>
+            <label for="q-software-other">Which software do you use?</label>
+            <input class="q-input" id="q-software-other" name="softwareOther" type="text" placeholder="Software name" />
+          </div>
+
+          <fieldset class="q-field">
+            <legend>Do you have an active accounting software subscription?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="softwareSub" value="Yes" /><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="softwareSub" value="No" /><span>No</span></label>
+              <label class="choice"><input type="radio" name="softwareSub" value="Not sure" /><span>Not sure</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- 04 Banking & Credit -->
+        <div class="q-group">
+          <div class="q-group-head">
+            <span class="q-num">04</span>
+            <div>
+              <h3>Banking &amp; Credit</h3>
+              <p>Accounts and lending that will need to be reflected in your books.</p>
+            </div>
+          </div>
+          <div class="q-grid">
+            <div class="q-field">
+              <label for="q-banks">How many business bank accounts do you maintain?</label>
+              <select class="q-input" id="q-banks" name="bankAccounts">
+                <option value="">Select…</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5+">5+</option>
+              </select>
+            </div>
+            <div class="q-field">
+              <label for="q-cards">How many business credit cards do you use?</label>
+              <select class="q-input" id="q-cards" name="creditCards">
+                <option value="">Select…</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5+">5+</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="q-field">
+            <legend>Do you have business loans or lines of credit?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="loans" value="Yes" /><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="loans" value="No" /><span>No</span></label>
+            </div>
+          </fieldset>
+
+          <div class="q-field q-span" id="loans-detail-wrap" hidden>
+            <label for="q-loans-detail">Briefly describe the loans or lines of credit <span class="opt">(optional)</span></label>
+            <input class="q-input" id="q-loans-detail" name="loansDetail" type="text"
+              placeholder="e.g. Equipment loan, business credit line" />
+          </div>
+
+          <fieldset class="q-field">
+            <legend>Do you maintain separate personal and business finances?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="separateFinances" value="Yes" /><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="separateFinances" value="No" /><span>No</span></label>
+              <label class="choice"><input type="radio" name="separateFinances" value="Somewhat" /><span>Somewhat</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- 05 Transaction Volume -->
+        <div class="q-group">
+          <div class="q-group-head">
+            <span class="q-num">05</span>
+            <div>
+              <h3>Transaction Volume</h3>
+              <p>An estimate is fine — it helps us scope the monthly workload.</p>
+            </div>
+          </div>
+          <div class="q-grid q-three">
+            <div class="q-field">
+              <label for="q-tx">Monthly transactions</label>
+              <select class="q-input" id="q-tx" name="monthlyTx">
+                <option value="">Select…</option>
+                <option value="Under 50">Under 50</option>
+                <option value="50–150">50–150</option>
+                <option value="150–300">150–300</option>
+                <option value="300–500">300–500</option>
+                <option value="500+">500+</option>
+              </select>
+            </div>
+            <div class="q-field">
+              <label for="q-invoices">Invoices issued monthly</label>
+              <input class="q-input" id="q-invoices" name="monthlyInvoices" type="number" min="0" placeholder="e.g. 20" />
+            </div>
+            <div class="q-field">
+              <label for="q-bills">Vendor bills received monthly</label>
+              <input class="q-input" id="q-bills" name="monthlyBills" type="number" min="0" placeholder="e.g. 35" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 06 Anything else -->
+        <div class="q-group">
+          <div class="q-group-head">
+            <span class="q-num">06</span>
+            <div>
+              <h3>Anything Else?</h3>
+              <p>Share anything else we should know before we begin.</p>
+            </div>
+          </div>
+          <div class="q-field">
+            <label for="q-notes">Is there anything else we should know about your business before commencing? <span class="opt">(optional)</span></label>
+            <textarea class="q-input" id="q-notes" name="notes"
+              placeholder="Upcoming changes, past bookkeeping issues, deadlines, or anything else that would help us prepare…"></textarea>
+          </div>
+        </div>
+
+        <div class="q-actions">
+          <button class="btn btn-primary" type="submit">Submit Questionnaire</button>
+          <p>Please don't include bank logins, passwords, or card numbers. Secure document exchange is arranged after onboarding.</p>
+        </div>
+      </form>
+
+      <p class="page-foot">
+        Prefer to talk first? <a href="index.html#contact">Book a consultation</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Accounting Harbor. All rights reserved.</p>
+      <a href="index.html">Back to accountingharbor.com</a>
+    </div>
+  </footer>
+
+  <script>
+    // Where the completed questionnaire is addressed.
+    // CHANGE THIS ONE LINE to your real inbox before publishing.
+    var CONTACT_EMAIL = "madhan@accountingharbor.com";
+
+    var form = document.getElementById("questionnaire");
+    var statusBox = document.getElementById("q-status");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Show the follow-up fields only when they apply.
+    function syncConditionalFields() {
+      var software = form.querySelector('input[name="software"]:checked');
+      document.getElementById("software-other-wrap").hidden =
+        !software || software.value !== "Other";
+
+      var loans = form.querySelector('input[name="loans"]:checked');
+      document.getElementById("loans-detail-wrap").hidden =
+        !loans || loans.value !== "Yes";
+    }
+
+    function clearFieldError(input) {
+      var field = input.closest(".q-field");
+      if (!field) return;
+      field.classList.remove("invalid");
+      var message = field.querySelector(".field-error");
+      if (message) message.remove();
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    }
+
+    function showFieldError(name, message) {
+      var input = form.elements[name];
+      if (!input) return;
+      var field = input.closest(".q-field");
+      field.classList.add("invalid");
+      input.setAttribute("aria-invalid", "true");
+      var error = field.querySelector(".field-error");
+      if (!error) {
+        error = document.createElement("p");
+        error.className = "field-error";
+        error.id = "err-" + name;
+        field.appendChild(error);
+      }
+      error.textContent = message;
+      input.setAttribute("aria-describedby", "err-" + name);
+    }
+
+    function showStatus(kind, message) {
+      statusBox.className = "form-status " + kind;
+      statusBox.textContent = message;
+      statusBox.hidden = false;
+      statusBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    form.addEventListener("change", function (event) {
+      if (event.target.name === "software" || event.target.name === "loans") {
+        syncConditionalFields();
+      }
+      if (event.target.classList.contains("q-input")) clearFieldError(event.target);
+    });
+
+    form.addEventListener("input", function (event) {
+      if (event.target.classList.contains("q-input")) clearFieldError(event.target);
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      form.querySelectorAll(".field-error").forEach(function (node) { node.remove(); });
+      form.querySelectorAll(".q-field.invalid").forEach(function (node) { node.classList.remove("invalid"); });
+
+      var data = new FormData(form);
+      var get = function (key) { return (data.get(key) || "").toString().trim(); };
+
+      var problems = [];
+      if (!get("legalName")) problems.push(["legalName", "Please enter your legal business name."]);
+      if (!get("contactName")) problems.push(["contactName", "Please enter the primary contact's name."]);
+      if (!get("contactEmail")) problems.push(["contactEmail", "Please enter a contact email address."]);
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(get("contactEmail"))) {
+        problems.push(["contactEmail", "Please enter a valid email address."]);
+      }
+
+      if (problems.length) {
+        problems.forEach(function (problem) { showFieldError(problem[0], problem[1]); });
+        var first = form.elements[problems[0][0]];
+        if (first) first.focus();
+        return;
+      }
+
+      var address = [get("street"), get("city"), get("state"), get("zip")]
+        .filter(Boolean).join(", ");
+      var software = get("software");
+      if (software === "Other" && get("softwareOther")) software = "Other — " + get("softwareOther");
+      var loans = get("loans");
+      if (loans === "Yes" && get("loansDetail")) loans = "Yes — " + get("loansDetail");
+
+      var answers = [
+        ["Legal business name", get("legalName")],
+        ["DBA name", get("dba")],
+        ["Business website", get("website")],
+        ["Business entity type", get("entity")],
+        ["Industry", get("industry")],
+        ["Business address", address],
+        ["Primary point of contact", get("contactName")],
+        ["Contact role", get("contactRole")],
+        ["Contact email", get("contactEmail")],
+        ["Contact phone", get("contactPhone")],
+        ["Currently maintaining books", get("booksCurrent")],
+        ["Accounting software", software],
+        ["Active accounting software subscription", get("softwareSub")],
+        ["Business bank accounts", get("bankAccounts")],
+        ["Business credit cards", get("creditCards")],
+        ["Business loans or lines of credit", loans],
+        ["Separate personal and business finances", get("separateFinances")],
+        ["Monthly transactions", get("monthlyTx")],
+        ["Invoices issued monthly", get("monthlyInvoices")],
+        ["Vendor bills received monthly", get("monthlyBills")],
+        ["Additional notes", get("notes")]
+      ].filter(function (pair) { return pair[1]; });
+
+      var subject = "Onboarding questionnaire" + (get("legalName") ? " — " + get("legalName") : "");
+      var body = [
+        "Hi Accounting Harbor,",
+        "",
+        "Here are my answers to the onboarding questionnaire.",
+        ""
+      ].concat(answers.map(function (pair) { return pair[0] + ": " + pair[1]; }))
+       .concat(["", "— Sent from the Accounting Harbor onboarding questionnaire"])
+       .join("\r\n");
+
+      window.location.href =
+        "mailto:" + CONTACT_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      showStatus("success",
+        "Your email app is opening with all of your answers already filled in — just press send. " +
+        "If no email window appeared, write to us directly at " + CONTACT_EMAIL + ".");
+    });
+
+    syncConditionalFields();
+  </script>
+</body>
+</html>
